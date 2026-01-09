@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Italian Brainrot Maker (Offline)</title>
+<style>
+  body {
+    font-family: sans-serif;
+    background: #111;
+    color: #fff;
+    padding: 20px;
+  }
+  .preview {
+    margin-top: 20px;
+    text-align: center;
+  }
+  img {
+    max-width: 300px;
+    border-radius: 12px;
+    border: 2px solid #444;
+  }
+  button {
+    margin-top: 10px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h1>🇮🇹 Italian Brainrot Maker (Offline)</h1>
+<p>Choose a preset or type your own emoji formula.</p>
+
+<label>Emoji A:</label>
+<input id="emojiA" placeholder="🪵"><br><br>
+
+<label>Emoji B:</label>
+<input id="emojiB" placeholder="⚾"><br><br>
+
+<label>Brainrot Name:</label>
+<input id="name" placeholder="Tung Tung Tung Sahur"><br><br>
+
+<button onclick="matchBrainrot()">Show Brainrot</button>
+
+<h2>Preset Brainrots</h2>
+<select id="preset" onchange="loadPreset()">
+  <option value="">— choose —</option>
+  <option value="tung">🪵 + ⚾ = Tung Tung Tung Sahur</option>
+  <option value="tralala">🦈 + 👟 = Tralalero Tralala</option>
+  <option value="ballerina">🩰 + ☕ = Ballerina Cappachina</option>
+</select>
+
+<div class="preview" id="preview"></div>
+
+<script>
+const brainrotImages = {
+  tung: "https://files.catbox.moe/rr1qla..webp",
+  tralala: "https://files.catbox.moe/jtlytz.webp",
+  ballerina: "https://files.catbox.moe/11xtw6.webp"
+};
+
+function loadPreset() {
+  const key = document.getElementById("preset").value;
+  if (!key) return;
+
+  const img = brainrotImages[key];
+  showImage(img);
+}
+
+function matchBrainrot() {
+  const a = document.getElementById("emojiA").value.trim();
+  const b = document.getElementById("emojiB").value.trim();
+  const name = document.getElementById("name").value.trim().toLowerCase();
+
+  // simple matching rules
+  if (a === "🪵" && b === "⚾") showImage(brainrotImages.tung);
+  else if (a === "🦈" && b === "👟") showImage(brainrotImages.tralala);
+  else if (a === "🩰" && b === "☕") showImage(brainrotImages.ballerina);
+  else showImage(null);
+}
+
+function showImage(src) {
+  const preview = document.getElementById("preview");
+
+  if (!src) {
+    preview.innerHTML = "<p>No matching brainrot found.</p>";
+    return;
+  }
+
+  preview.innerHTML = `
+    <img src="${src}">
+    <br>
+    <a href="${src}" download>
+      <button>Download PNG</button>
+    </a>
+  `;
+}
+</script>
+
+</body>
+</html>
